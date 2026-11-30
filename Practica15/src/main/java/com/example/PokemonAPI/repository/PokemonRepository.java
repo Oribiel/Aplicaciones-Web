@@ -6,5 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
-boolean existsByNombreIgnoreCase(String nombre);
+    boolean existsByNombreIgnoreCase(String nombre);
+
 }

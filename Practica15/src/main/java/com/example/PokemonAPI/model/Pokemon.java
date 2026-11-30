@@ -23,45 +23,42 @@ public class Pokemon {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long  id;
 
-    @NotBlank(message= "El nombre no puede ser vacio")
-    @Size(min=2, max=50, message = "EL nombre debe tener entre 2 a 50 caracteres")
-    private String nombre;
-
-    @NotBlank(message = "El tipo no puede ser vacio")
+    @NotBlank(message = "El tipo no puede estar vacío")
     private String tipo;
 
-    @NotNull(message = "EL nivel es requerido")
-    @Min(value= 1, message = "El minimo es 1")
-    @Max(value=100, message = "EL nivel maximo es 100")
+    @NotNull(message = "El nivel es requerido")
+    @Min(value = 1 , message = "El nivel minimo es 1")
+    @Max(value = 100 , message = "El nivel maximo es 100")
     private Integer nivel;
 
-    @Min(value=1, message = "El ataque minimo es 1")
+    @Min(value = 1 , message = "El ataque minimo es 1")
     private Integer ataque;
 
-    @Min(value = 1, message = "La defensa no puede ser negativa")
+    @Min(value = 0 , message = "La defensa no puede ser negativa")
     private Integer defensa;
 
-    @Size(max = 255, message = "La longitud de la descripcion no puede exceder los 255 caracteres")
+    @Size(max = 255, message= "La longitud de la descripción no puede exceder de los 255")
     private String descripcion;
 
     @URL(message = "La imagen debe ser una URL")
     private String imagenUrl;
 
-    @Email(message = "EL correo debe tener un ormato valido")
-    private String correo;
+    @Email(message = "El correo debe tener un formato válido")
+    private String correoEntrenador;
 
-    @PastOrPresent(message = "La fecha de nacimineto no puede ser mayor a la actual")
+    @NotBlank(message= "El nombre no puede estar vacío")
+    @Size(min = 2 , max = 50 , message = "El nombre debe de tener entre 2 y 50 caracteres")
+    private String nombre;
+
+    @PastOrPresent(message = "La fecha de nacimiento no puede ser mayor a la actual")
     private LocalDate fechaNacimiento;
 
-    @Positive(message = "El peso del pokemon debe ser mayor a 0")
-    private double peso;
+    @Positive(message = "El peso del pokemon debe ser mayot a 0" )
+    private Double peso;
 
-    @Pattern(regexp = "^\\d{10}$", message = "EL formato del telefono no es valido")
+    @Pattern(regexp= "^\\d{10}$", message = "El formato del telefono debe ser válido")
     private String telefonoEntrenador;
 
     @AssertTrue(message = "El pokemon debe estar sanito")
     private boolean estaSano;
-
-
-
 }

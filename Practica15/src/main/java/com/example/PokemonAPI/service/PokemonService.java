@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PokemonService {
@@ -16,21 +17,17 @@ public class PokemonService {
     private PokemonRepository pokemonRepository;
 
     public List<Pokemon> listarTodos() {
+
         return pokemonRepository.findAll();
     }
-
     public Pokemon guardar(Pokemon pokemon) {
         if(pokemonRepository.existsByNombreIgnoreCase(pokemon.getNombre())){
             throw new BusinessRuleException("Ya existe un pokemon con ese nombre");
         }
-
-
         return pokemonRepository.save(pokemon);
     }
-    public Pokemon listarPorId(Long id) {
-
-        return pokemonRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("No se encontro el pokemon con el id: "+ id));
-
+    public Pokemon listarPorId(Long id){
+        return  pokemonRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("No se encontro el pokemon con el id: "+ id));
     }
 
     public Pokemon actualizarPokemonCompleto(Long id, Pokemon pokemonActualizado) {
@@ -66,6 +63,5 @@ public class PokemonService {
     public void eliminarPokemon(Long id) {
         pokemonRepository.deleteById(id);
     }
-
 
 }

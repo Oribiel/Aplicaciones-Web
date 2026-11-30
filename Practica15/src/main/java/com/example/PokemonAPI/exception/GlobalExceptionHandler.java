@@ -12,59 +12,54 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-//indica a springboot que es una clase que va intervenir todas las excepciones
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorDTO> manejarValidaciones(MethodArgumentNotValidException ex){
-        List<String> detalles = new ArrayList<>();
+        List<String> detalles= new ArrayList<>();
 
-        for(FieldError fieldError : ex.getBindingResult().getFieldErrors()){
-            detalles.add(fieldError.getField() + ": " + fieldError.getDefaultMessage());
+        for(FieldError error : ex.getBindingResult().getFieldErrors()){
+            detalles.add(error.getField() + ": " + error.getDefaultMessage());
         }
-        ErrorDTO errorDTO = new ErrorDTO(
-                "Error en la validacion de datos de entrada",
-                detalles,
-                LocalDateTime.now()
-        );
+        ErrorDTO errorDTO = new ErrorDTO("Error en la validación de datos de entrada", detalles, LocalDateTime.now());
+
         return new ResponseEntity<>(errorDTO, HttpStatus.BAD_REQUEST);
     }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorDTO> manejarRecursoNoEncontrado(ResourceNotFoundException ex){
-        List<String> detalles = new ArrayList<>();
+        List<String> detalles= new ArrayList<>();
         detalles.add(ex.getMessage());
-
-        ErrorDTO errorDTO = new ErrorDTO(
-                "El recurso solicitado no fue encontrado",
+        ErrorDTO errorDTO = new ErrorDTO("El recurso solicitado no fue encontrado",
                 detalles,
-                LocalDateTime.now()
-        );
+                LocalDateTime.now());
+
         return new ResponseEntity<>(errorDTO, HttpStatus.NOT_FOUND);
-    }
-    @ExceptionHandler(BusinessRuleException.class)
-    public ResponseEntity<ErrorDTO> manejarReglaDeNegocio(ResourceNotFoundException ex){
-        List<String> detalles = new ArrayList<>();
-        detalles.add(ex.getMessage());
 
-        ErrorDTO errorDTO = new ErrorDTO(
-                "Incumplimiento de regla de negocio",
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity<ErrorDTO> manejarReglaDeNeogcio(BusinessRuleException ex){
+        List<String> detalles= new ArrayList<>();
+        detalles.add(ex.getMessage());
+        ErrorDTO errorDTO = new ErrorDTO("Violación de reglas de negocio",
                 detalles,
-                LocalDateTime.now()
-        );
+                LocalDateTime.now());
+
         return new ResponseEntity<>(errorDTO, HttpStatus.UNPROCESSABLE_ENTITY);
+
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDTO> errorDelProgramador(ResourceNotFoundException ex){
-        List<String> detalles = new ArrayList<>();
+    public ResponseEntity<ErrorDTO> errorDelProgramador(Exception ex){
+        List<String> detalles= new ArrayList<>();
         detalles.add(ex.getMessage());
-
-        ErrorDTO errorDTO = new ErrorDTO(
-                "Ocurrio un error interno en el servidor",
+        ErrorDTO errorDTO = new ErrorDTO("Ocurrio un error interno en el servidor",
                 detalles,
-                LocalDateTime.now()
-        );
+                LocalDateTime.now());
+
         return new ResponseEntity<>(errorDTO, HttpStatus.INTERNAL_SERVER_ERROR);
+
     }
 }
